@@ -1,0 +1,259 @@
+@import "variables";
+
+.hiking-routes-route-list,
+.hiking-routes-route-card,
+.hiking-routes-route-detail {
+  --hiking-routes-route-primary: #{$hiking-routes-primary};
+  --hiking-routes-route-secondary: #{$hiking-routes-secondary};
+  --hiking-routes-route-accent: #{$hiking-routes-accent};
+  --hiking-routes-route-surface: #{$hiking-routes-surface};
+  --hiking-routes-route-surface-muted: #{$hiking-routes-surface-muted};
+  --hiking-routes-route-text: #{$hiking-routes-text};
+  --hiking-routes-route-muted: #{$hiking-routes-muted};
+  --hiking-routes-route-border-color: #{$hiking-routes-border-color};
+  --hiking-routes-route-border-radius: #{$hiking-routes-border-radius};
+  --hiking-routes-route-border-radius-sm: #{$hiking-routes-border-radius-sm};
+  --hiking-routes-route-box-shadow: #{$hiking-routes-box-shadow};
+  --hiking-routes-route-box-shadow-hover: #{$hiking-routes-box-shadow-hover};
+}
+
+.hiking-routes-route-grid {
+  align-items: stretch;
+}
+
+.hiking-routes-route-card {
+  border-color: var(--hiking-routes-route-border-color);
+  border-radius: var(--hiking-routes-route-border-radius);
+  box-shadow: var(--hiking-routes-route-box-shadow);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: var(--hiking-routes-route-box-shadow-hover);
+    transform: translateY(-.125rem);
+  }
+}
+
+.hiking-routes-route-card__media {
+  background-color: var(--hiking-routes-route-surface-muted);
+
+  > img,
+  .hiking-routes-route-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.hiking-routes-route-card__title,
+.hiking-routes-route-detail__title {
+  color: var(--hiking-routes-route-text);
+}
+
+.hiking-routes-route-card__teaser,
+.hiking-routes-route-detail__description,
+.hiking-routes-route-stops__description {
+  color: var(--hiking-routes-route-text);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.hiking-routes-route-meta {
+  line-height: 1.2;
+
+  .badge {
+    align-items: center;
+    display: inline-flex;
+    font-size: .875rem;
+    font-weight: 600;
+    gap: .25rem;
+    min-height: 2rem;
+    padding: .45rem .7rem;
+  }
+}
+
+.hiking-routes-route-meta__item {
+  border: 1px solid var(--hiking-routes-route-border-color);
+}
+
+.hiking-routes-route-meta__item--difficulty {
+  border-color: transparent;
+  text-transform: capitalize;
+}
+
+.hiking-routes-route-map {
+  background: var(--hiking-routes-route-surface-muted);
+  border: 1px solid var(--hiking-routes-route-border-color);
+  border-radius: var(--hiking-routes-route-border-radius-sm);
+  min-height: $hiking-routes-map-height-list;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+
+  .leaflet-control-attribution {
+    font-size: .6875rem;
+  }
+}
+
+.hiking-routes-route-card__map {
+  .hiking-routes-route-map {
+    min-height: 16rem;
+  }
+}
+
+.hiking-routes-route-detail {
+  border-radius: var(--hiking-routes-route-border-radius);
+}
+
+.hiking-routes-route-detail__header,
+.hiking-routes-route-detail__content {
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.hiking-routes-route-detail__subtitle {
+  max-width: 58rem;
+}
+
+.hiking-routes-route-detail__gallery-item {
+  background: var(--hiking-routes-route-surface-muted);
+}
+
+.hiking-routes-route-detail__image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.hiking-routes-route-detail__map {
+  .hiking-routes-route-map {
+    border-left: 0;
+    border-radius: 0;
+    border-right: 0;
+    min-height: $hiking-routes-map-height-detail;
+  }
+}
+
+.hiking-routes-route-detail__facts {
+  dt {
+    color: var(--hiking-routes-route-primary);
+    font-weight: 700;
+  }
+
+  dd {
+    margin-bottom: .75rem;
+    overflow-wrap: anywhere;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.hiking-routes-route-stops__list {
+  counter-reset: route-stop;
+}
+
+.hiking-routes-route-stops__item {
+  border-color: var(--hiking-routes-route-border-color);
+
+  &::before {
+    color: var(--hiking-routes-route-primary);
+    font-weight: 700;
+  }
+
+  + .hiking-routes-route-stops__item {
+    margin-top: .75rem;
+  }
+}
+
+.hiking-routes-route-downloads {
+  border-color: var(--hiking-routes-route-border-color);
+}
+
+
+.hiking-routes-route-endpoint {
+  align-items: center;
+  background: var(--hiking-routes-route-primary);
+  border: 2px solid var(--bs-white, #fff);
+  border-radius: 999rem;
+  box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .25);
+  color: var(--bs-white, #fff);
+  display: flex;
+  font-size: .75rem;
+  font-weight: 700;
+  height: 2.125rem !important;
+  justify-content: center;
+  letter-spacing: .02em;
+  line-height: 1;
+  margin-left: -1.75rem !important;
+  margin-top: -2.125rem !important;
+  min-width: 3.5rem;
+  padding: 0 .6rem;
+  position: relative;
+  text-transform: uppercase;
+  width: 3.5rem !important;
+
+  &::after {
+    border-left: .45rem solid transparent;
+    border-right: .45rem solid transparent;
+    border-top: .55rem solid var(--hiking-routes-route-primary);
+    bottom: -.5rem;
+    content: '';
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+  }
+}
+
+.hiking-routes-route-endpoint--end {
+  background: var(--hiking-routes-route-accent);
+
+  &::after {
+    border-top-color: var(--hiking-routes-route-accent);
+  }
+}
+
+.hiking-routes-route-endpoint-image {
+  filter: drop-shadow(0 .125rem .35rem rgba(0, 0, 0, .35));
+}
+
+.hiking-routes-route-marker {
+  align-items: center;
+  background: var(--hiking-routes-route-primary);
+  border: 2px solid var(--bs-white, #fff);
+  border-radius: 50%;
+  box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .25);
+  color: var(--bs-white, #fff);
+  display: flex;
+  font-weight: 700;
+  height: 1.875rem !important;
+  justify-content: center;
+  margin-left: -.9375rem !important;
+  margin-top: -.9375rem !important;
+  width: 1.875rem !important;
+
+  span {
+    line-height: 1;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hiking-routes-route-card__map .hiking-routes-route-map,
+  .hiking-routes-route-map {
+    min-height: 15rem;
+  }
+
+  .hiking-routes-route-detail__map .hiking-routes-route-map {
+    min-height: 20rem;
+  }
+
+  .hiking-routes-route-detail__facts {
+    dt,
+    dd {
+      width: 100%;
+    }
+  }
+}

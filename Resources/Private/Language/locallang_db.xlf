@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-06-13T00:00:00Z" product-name="hiking_routes">
+    <header/>
+    <body>
+      <trans-unit id="tx_hikingroutes_domain_model_route"><source>Hiking route</source><target>Wanderroute</target></trans-unit>
+      <trans-unit id="tx_hikingroutes_domain_model_waypoint"><source>Waypoint</source><target>Zwischenstopp</target></trans-unit>
+      <trans-unit id="tab.general"><source>General</source><target>Allgemein</target></trans-unit>
+      <trans-unit id="tab.route"><source>Route</source><target>Route</target></trans-unit>
+      <trans-unit id="tab.map"><source>Map</source><target>Karte</target></trans-unit>
+      <trans-unit id="tab.article"><source>Article</source><target>Artikel</target></trans-unit>
+      <trans-unit id="tab.access"><source>Access</source><target>Zugriff</target></trans-unit>
+      <trans-unit id="route.title"><source>Title</source><target>Titel</target></trans-unit>
+      <trans-unit id="route.slug"><source>URL segment</source><target>URL-Segment</target></trans-unit>
+      <trans-unit id="route.subtitle"><source>Subtitle</source><target>Untertitel</target></trans-unit>
+      <trans-unit id="route.teaser"><source>Teaser</source><target>Teaser</target></trans-unit>
+      <trans-unit id="route.description"><source>Description</source><target>Beschreibung</target></trans-unit>
+      <trans-unit id="route.route_type"><source>Route type</source><target>Routentyp</target></trans-unit>
+      <trans-unit id="route.difficulty"><source>Difficulty</source><target>Schwierigkeit</target></trans-unit>
+      <trans-unit id="route.distance_km"><source>Distance in km</source><target>Länge in km</target></trans-unit>
+      <trans-unit id="route.duration_minutes"><source>Duration in minutes</source><target>Dauer in Minuten</target></trans-unit>
+      <trans-unit id="route.ascent_meters"><source>Ascent meters</source><target>Höhenmeter Aufstieg</target></trans-unit>
+      <trans-unit id="route.descent_meters"><source>Descent meters</source><target>Höhenmeter Abstieg</target></trans-unit>
+      <trans-unit id="route.start_location"><source>Start location</source><target>Startpunkt</target></trans-unit>
+      <trans-unit id="route.end_location"><source>End location</source><target>Zielpunkt</target></trans-unit>
+      <trans-unit id="route.start_lat"><source>Start latitude</source><target>Start Breitengrad</target></trans-unit>
+      <trans-unit id="route.start_lng"><source>Start longitude</source><target>Start Längengrad</target></trans-unit>
+      <trans-unit id="route.end_lat"><source>End latitude</source><target>Ziel Breitengrad</target></trans-unit>
+      <trans-unit id="route.end_lng"><source>End longitude</source><target>Ziel Längengrad</target></trans-unit>
+      <trans-unit id="route.route_coordinates"><source>Route coordinates</source><target>Routen-Koordinaten</target></trans-unit>
+      <trans-unit id="route.route_coordinates.description"><source>Enter one lat,lng pair per line or paste a GeoJSON LineString.</source><target>Pro Zeile ein Koordinatenpaar lat,lng eintragen oder ein GeoJSON-LineString einfügen.</target></trans-unit>
+      <trans-unit id="palette.route_style"><source>Route display</source><target>Routendarstellung</target></trans-unit>
+      <trans-unit id="route.route_color"><source>Path color</source><target>Pfadfarbe</target></trans-unit>
+      <trans-unit id="route.route_color.description"><source>Select a hex color in the format #xxxxxx for the route line.</source><target>Hex-Farbe im Format #xxxxxx für die Routenlinie auswählen.</target></trans-unit>
+      <trans-unit id="route.start_icon"><source>Start icon</source><target>Icon für Markierungsanfang</target></trans-unit>
+      <trans-unit id="route.start_icon.description"><source>Optional custom SVG, PNG, WebP or JPG icon for the route start marker.</source><target>Optionales eigenes SVG-, PNG-, WebP- oder JPG-Icon für die Startmarkierung.</target></trans-unit>
+      <trans-unit id="route.end_icon"><source>End icon</source><target>Icon für Markierungsende</target></trans-unit>
+      <trans-unit id="route.end_icon.description"><source>Optional custom SVG, PNG, WebP or JPG icon for the route end marker.</source><target>Optionales eigenes SVG-, PNG-, WebP- oder JPG-Icon für die Zielmarkierung.</target></trans-unit>
+      <trans-unit id="route.map_zoom"><source>Map zoom</source><target>Karten-Zoom</target></trans-unit>
+      <trans-unit id="route.tile_layer"><source>Tile layer URL</source><target>Tile-Layer-URL</target></trans-unit>
+      <trans-unit id="route.tile_layer.description"><source>Leave empty to use the TypoScript default.</source><target>Leer lassen, wenn der TypoScript-Standard genutzt werden soll.</target></trans-unit>
+      <trans-unit id="route.tile_attribution"><source>Tile attribution</source><target>Tile-Attribution</target></trans-unit>
+      <trans-unit id="route.linked_news"><source>Linked News article</source><target>Verknüpfter News-/Artikel-Datensatz</target></trans-unit>
+      <trans-unit id="route.images"><source>Images</source><target>Bilder</target></trans-unit>
+      <trans-unit id="route.downloads"><source>Downloads</source><target>Downloads / GPX / PDF</target></trans-unit>
+      <trans-unit id="route.categories"><source>Categories</source><target>Kategorien</target></trans-unit>
+      <trans-unit id="route.waypoints"><source>Waypoints</source><target>Zwischenstopps</target></trans-unit>
+      <trans-unit id="waypoint.title"><source>Title</source><target>Titel</target></trans-unit>
+      <trans-unit id="waypoint.description"><source>Description</source><target>Beschreibung</target></trans-unit>
+      <trans-unit id="waypoint.latitude"><source>Latitude</source><target>Breitengrad</target></trans-unit>
+      <trans-unit id="waypoint.longitude"><source>Longitude</source><target>Längengrad</target></trans-unit>
+      <trans-unit id="waypoint.stop_type"><source>Stop type</source><target>Stopp-Typ</target></trans-unit>
+      <trans-unit id="waypoint.icon_type"><source>Icon type</source><target>Icon-Typ</target></trans-unit>
+      <trans-unit id="waypoint.link"><source>Link</source><target>Link</target></trans-unit>
+      <trans-unit id="waypoint.image"><source>Image</source><target>Bild</target></trans-unit>
+      <trans-unit id="route_type.hiking"><source>Hiking</source><target>Wandern</target></trans-unit>
+      <trans-unit id="route_type.nordic_walking"><source>Nordic walking</source><target>Nordic Walking</target></trans-unit>
+      <trans-unit id="route_type.cycling"><source>Cycling</source><target>Radfahren</target></trans-unit>
+      <trans-unit id="route_type.horse"><source>Horse riding</source><target>Reiten</target></trans-unit>
+      <trans-unit id="difficulty.easy"><source>Easy</source><target>leicht</target></trans-unit>
+      <trans-unit id="difficulty.medium"><source>Medium</source><target>mittel</target></trans-unit>
+      <trans-unit id="difficulty.hard"><source>Hard</source><target>schwer</target></trans-unit>
+      <trans-unit id="stop_type.info"><source>Info</source><target>Info</target></trans-unit>
+      <trans-unit id="stop_type.viewpoint"><source>Viewpoint</source><target>Aussichtspunkt</target></trans-unit>
+      <trans-unit id="stop_type.rest"><source>Rest area</source><target>Rastplatz</target></trans-unit>
+      <trans-unit id="stop_type.food"><source>Food</source><target>Gastronomie</target></trans-unit>
+      <trans-unit id="stop_type.transport"><source>Transport</source><target>ÖPNV / Shuttle</target></trans-unit>
+      <trans-unit id="icon_type.marker"><source>Marker</source><target>Marker</target></trans-unit>
+      <trans-unit id="icon_type.flag"><source>Flag</source><target>Fahne</target></trans-unit>
+      <trans-unit id="icon_type.camera"><source>Camera</source><target>Kamera</target></trans-unit>
+      <trans-unit id="icon_type.cup"><source>Cup</source><target>Becher</target></trans-unit>
+      <trans-unit id="plugin.routecards.title"><source>Hiking route cards</source><target>Wanderrouten-Karten</target></trans-unit>
+      <trans-unit id="plugin.routecards.description"><source>Displays hiking route cards, detail pages and interactive maps.</source><target>Zeigt Wanderrouten als Cards, Detailansicht und interaktive Karten.</target></trans-unit>
+      <trans-unit id="flexform.general"><source>General</source><target>Allgemein</target></trans-unit>
+      <trans-unit id="flexform.displayMode"><source>Display mode</source><target>Darstellungsmodus</target></trans-unit>
+      <trans-unit id="flexform.displayMode.list"><source>List</source><target>Liste / Cards</target></trans-unit>
+      <trans-unit id="flexform.displayMode.single"><source>Single route</source><target>Einzelne Route</target></trans-unit>
+      <trans-unit id="flexform.route"><source>Selected route</source><target>Ausgewählte Route</target></trans-unit>
+      <trans-unit id="flexform.detailPid"><source>Detail page</source><target>Detailseite</target></trans-unit>
+      <trans-unit id="flexform.showMapInList"><source>Show map in list cards</source><target>Karte in Cards anzeigen</target></trans-unit>
+      <trans-unit id="flexform.maxItems"><source>Maximum items</source><target>Maximale Anzahl</target></trans-unit>
+      <trans-unit id="flexform.difficulty"><source>Filter by difficulty</source><target>Nach Schwierigkeit filtern</target></trans-unit>
+    </body>
+  </file>
+</xliff>

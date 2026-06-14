@@ -1,0 +1,100 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <f:if condition="{missingRoute}">
+        <f:then>
+            <div class="alert alert-warning" role="alert">Die Route konnte nicht gefunden werden.</div>
+        </f:then>
+        <f:else>
+            <article class="card border-0 shadow-sm overflow-hidden hiking-routes-route-detail">
+                <header class="card-body hiking-routes-route-detail__header">
+                    <div class="mb-3 hiking-routes-route-detail__type">
+                        <span class="badge rounded-pill text-bg-primary"><f:render partial="Route/TypeLabel" arguments="{routeType: route.routeType}" /></span>
+                    </div>
+                    <h1 class="card-title display-6 hiking-routes-route-detail__title">{route.title}</h1>
+                    <f:if condition="{route.subtitle}">
+                        <p class="lead text-body-secondary hiking-routes-route-detail__subtitle">{route.subtitle}</p>
+                    </f:if>
+                    <f:render partial="Route/Meta" arguments="{route: route}" />
+                </header>
+
+                <f:if condition="{route.images}">
+                    <div class="hiking-routes-route-detail__gallery p-2 p-md-3 bg-body-tertiary">
+                        <div class="row g-2">
+                            <f:for each="{route.images}" as="image" iteration="imageIteration">
+                                <div class="col-12 col-md-6">
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden hiking-routes-route-detail__gallery-item">
+                                        <f:image image="{image}" class="hiking-routes-route-detail__image" width="1200c" height="650c" alt="{route.title}" />
+                                    </div>
+                                </div>
+                            </f:for>
+                        </div>
+                    </div>
+                </f:if>
+
+                <div class="hiking-routes-route-detail__map">
+                    <f:render partial="Route/Map" arguments="{route: route, settings: settings}" />
+                </div>
+
+                <div class="card-body hiking-routes-route-detail__content">
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-8">
+                            <f:if condition="{route.description}">
+                                <div class="hiking-routes-route-detail__description"><f:format.html>{route.description}</f:format.html></div>
+                            </f:if>
+
+                            <f:if condition="{route.waypoints}">
+                                <section class="hiking-routes-route-stops mt-4" aria-labelledby="route-stops-{route.uid}">
+                                    <h2 id="route-stops-{route.uid}" class="h3 mb-3">Zwischenstopps</h2>
+                                    <ol class="list-group list-group-numbered hiking-routes-route-stops__list">
+                                        <f:for each="{route.waypoints}" as="waypoint">
+                                            <li class="list-group-item hiking-routes-route-stops__item">
+                                                <h3 class="h5 mb-2">{waypoint.title}</h3>
+                                                <f:if condition="{waypoint.description}">
+                                                    <div class="hiking-routes-route-stops__description"><f:format.html>{waypoint.description}</f:format.html></div>
+                                                </f:if>
+                                                <f:if condition="{waypoint.link}">
+                                                    <p class="mb-0"><f:link.typolink parameter="{waypoint.link}" class="btn btn-outline-primary btn-sm">Mehr zum Stopp</f:link.typolink></p>
+                                                </f:if>
+                                            </li>
+                                        </f:for>
+                                    </ol>
+                                </section>
+                            </f:if>
+                        </div>
+
+                        <aside class="col-12 col-lg-4">
+                            <div class="card bg-body-tertiary border-0 hiking-routes-route-detail__facts-card">
+                                <div class="card-body">
+                                    <h2 class="h4 card-title mb-3">Routendaten</h2>
+                                    <dl class="row mb-0 hiking-routes-route-detail__facts">
+                                        <f:if condition="{route.startLocation}"><dt class="col-5">Start</dt><dd class="col-7">{route.startLocation}</dd></f:if>
+                                        <f:if condition="{route.endLocation}"><dt class="col-5">Ziel</dt><dd class="col-7">{route.endLocation}</dd></f:if>
+                                        <f:if condition="{route.distanceKm}"><dt class="col-5">Länge</dt><dd class="col-7">{route.distanceKm -> f:format.number(decimals: 1)} km</dd></f:if>
+                                        <f:if condition="{route.durationLabel}"><dt class="col-5">Dauer</dt><dd class="col-7">{route.durationLabel}</dd></f:if>
+                                        <f:if condition="{route.ascentMeters}"><dt class="col-5">Aufstieg</dt><dd class="col-7">{route.ascentMeters} m</dd></f:if>
+                                        <f:if condition="{route.descentMeters}"><dt class="col-5">Abstieg</dt><dd class="col-7">{route.descentMeters} m</dd></f:if>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            <f:if condition="{route.downloads}">
+                                <section class="card mt-4 hiking-routes-route-downloads">
+                                    <div class="card-body">
+                                        <h2 class="h4 card-title mb-3">Downloads</h2>
+                                        <ul class="list-group list-group-flush">
+                                            <f:for each="{route.downloads}" as="download">
+                                                <li class="list-group-item px-0"><a href="{download.originalResource.publicUrl}" download>{download.originalResource.name}</a></li>
+                                            </f:for>
+                                        </ul>
+                                    </div>
+                                </section>
+                            </f:if>
+                        </aside>
+                    </div>
+                </div>
+            </article>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

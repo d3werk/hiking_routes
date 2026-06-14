@@ -1,0 +1,40 @@
+<article class="card h-100 w-100 hiking-routes-route-card">
+    <f:if condition="{route.images}">
+        <div class="ratio ratio-16x9 hiking-routes-route-card__media">
+            <f:for each="{route.images}" as="image" iteration="imageIteration">
+                <f:if condition="{imageIteration.isFirst}">
+                    <f:image image="{image}" class="card-img-top hiking-routes-route-card__image" width="720c" height="430c" alt="{route.title}" />
+                </f:if>
+            </f:for>
+        </div>
+    </f:if>
+
+    <div class="card-body d-flex flex-column hiking-routes-route-card__body">
+        <div class="mb-2 hiking-routes-route-card__type">
+            <span class="badge rounded-pill text-bg-primary"><f:render partial="Route/TypeLabel" arguments="{routeType: route.routeType}" /></span>
+        </div>
+
+        <h3 class="card-title h4 hiking-routes-route-card__title">{route.title}</h3>
+        <f:if condition="{route.subtitle}">
+            <p class="card-subtitle text-body-secondary mb-3 hiking-routes-route-card__subtitle">{route.subtitle}</p>
+        </f:if>
+
+        <f:render partial="Route/Meta" arguments="{route: route}" />
+
+        <f:if condition="{route.teaser}">
+            <div class="card-text hiking-routes-route-card__teaser"><f:format.html>{route.teaser}</f:format.html></div>
+        </f:if>
+
+        <f:if condition="{settings.showMapInList}">
+            <div class="hiking-routes-route-card__map mt-3">
+                <f:render partial="Route/Map" arguments="{route: route, settings: settings}" />
+            </div>
+        </f:if>
+
+        <div class="mt-auto pt-3">
+            <f:link.action action="show" arguments="{route: route}" pageUid="{settings.detailPid}" class="btn btn-primary hiking-routes-route-card__link">
+                Route ansehen
+            </f:link.action>
+        </div>
+    </div>
+</article>

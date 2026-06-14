@@ -1,0 +1,27 @@
+<f:render partial="Route/Assets" />
+<f:variable name="startIconUrl" value="" />
+<f:if condition="{route.startIcon}">
+    <f:variable name="startIconUrl"><f:uri.image image="{route.startIcon}" /></f:variable>
+</f:if>
+<f:variable name="endIconUrl" value="" />
+<f:if condition="{route.endIcon}">
+    <f:variable name="endIconUrl"><f:uri.image image="{route.endIcon}" /></f:variable>
+</f:if>
+<div class="hiking-routes-route-map"
+     data-route="{route.routeCoordinatesJson}"
+     data-route-color="{route.routeColor}"
+     data-start-lat="{route.startLat}"
+     data-start-lng="{route.startLng}"
+     data-end-lat="{route.endLat}"
+     data-end-lng="{route.endLng}"
+     data-start-label="{f:if(condition: route.startLocation, then: route.startLocation, else: 'Start')}"
+     data-end-label="{f:if(condition: route.endLocation, then: route.endLocation, else: 'Ziel')}"
+     data-start-icon-url="{startIconUrl}"
+     data-end-icon-url="{endIconUrl}"
+     data-waypoints="{route.waypointsJson}"
+     data-zoom="{f:if(condition: route.mapZoom, then: route.mapZoom, else: settings.defaultMapZoom)}"
+     data-tile-url="{f:if(condition: route.tileLayer, then: route.tileLayer, else: settings.defaultTileUrl)}"
+     data-tile-attribution="{f:if(condition: route.tileAttribution, then: route.tileAttribution, else: settings.defaultTileAttribution)}"
+     aria-label="Karte: {route.title}">
+    <noscript>Für die interaktive Karte muss JavaScript aktiviert sein.</noscript>
+</div>

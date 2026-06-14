@@ -1,0 +1,13 @@
+settings:
+  plugin.tx_hikingroutes.settings.defaultTileUrl:
+    label: 'Default tile URL'
+    type: string
+    default: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+  plugin.tx_hikingroutes.settings.defaultTileAttribution:
+    label: 'Default tile attribution'
+    type: string
+    default: '© OpenStreetMap contributors'
+  plugin.tx_hikingroutes.settings.defaultMapZoom:
+    label: 'Default map zoom'
+    type: int
+    default: 13

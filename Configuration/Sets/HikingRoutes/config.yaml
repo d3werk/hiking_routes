@@ -1,0 +1,4 @@
+name: d3werk/hiking-routes
+label: 'Hiking Routes'
+dependencies:
+  - bootstrap-package/bootstrap-5

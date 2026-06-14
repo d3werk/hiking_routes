@@ -1,0 +1,38 @@
+plugin.tx_hikingroutes {
+  view {
+    templateRootPaths {
+      0 = EXT:hiking_routes/Resources/Private/Templates/
+    }
+    partialRootPaths {
+      0 = EXT:hiking_routes/Resources/Private/Partials/
+    }
+    layoutRootPaths {
+      0 = EXT:hiking_routes/Resources/Private/Layouts/
+    }
+  }
+
+  persistence {
+    storagePid =
+  }
+
+  settings {
+    detailPid =
+    displayMode = list
+    showMapInList = 1
+    maxItems = 0
+    orderBy = sorting
+    orderDirection = asc
+    defaultTileUrl = https://tile.openstreetmap.org/{z}/{x}/{y}.png
+    defaultTileAttribution = © OpenStreetMap contributors
+    defaultMapZoom = 13
+    fallbackLat = 53.1977000
+    fallbackLng = 9.9750000
+  }
+}
+
+page {
+  includeCSS {
+    hikingRoutes = EXT:hiking_routes/Resources/Public/Scss/hiking-routes.scss
+    hikingRoutes.media = all
+  }
+}

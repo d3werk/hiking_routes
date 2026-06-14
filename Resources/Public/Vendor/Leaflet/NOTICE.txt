@@ -1,0 +1,3 @@
+Leaflet JavaScript library and default marker assets are included for local delivery.
+Leaflet is licensed under the BSD 2-Clause License.
+Project: https://leafletjs.com/

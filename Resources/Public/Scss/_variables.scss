@@ -1,0 +1,17 @@
+// Bootstrap-compatible defaults.
+// These values can be overwritten when this file is imported from a sitepackage.
+
+$hiking-routes-primary: var(--bs-primary, #5c6824) !default;
+$hiking-routes-secondary: var(--bs-secondary, #6c757d) !default;
+$hiking-routes-accent: #b68a2c !default;
+$hiking-routes-surface: var(--bs-body-bg, #ffffff) !default;
+$hiking-routes-surface-muted: var(--bs-tertiary-bg, #f7f5ef) !default;
+$hiking-routes-text: var(--bs-body-color, #212529) !default;
+$hiking-routes-muted: var(--bs-secondary-color, #6c757d) !default;
+$hiking-routes-border-color: var(--bs-border-color-translucent, rgba(0, 0, 0, .125)) !default;
+$hiking-routes-border-radius: var(--bs-border-radius-xl, 1rem) !default;
+$hiking-routes-border-radius-sm: var(--bs-border-radius-lg, .75rem) !default;
+$hiking-routes-box-shadow: var(--bs-box-shadow-sm, 0 .125rem .25rem rgba(0, 0, 0, .075)) !default;
+$hiking-routes-box-shadow-hover: var(--bs-box-shadow, 0 .5rem 1rem rgba(0, 0, 0, .15)) !default;
+$hiking-routes-map-height-list: 20rem !default;
+$hiking-routes-map-height-detail: min(62vh, 35rem) !default;

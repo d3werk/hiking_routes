@@ -1,0 +1,21 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <div class="hiking-routes-route-list">
+        <f:if condition="{routes}">
+            <f:then>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 hiking-routes-route-grid">
+                    <f:for each="{routes}" as="route">
+                        <div class="col d-flex">
+                            <f:render partial="Route/Card" arguments="{route: route, settings: settings}" />
+                        </div>
+                    </f:for>
+                </div>
+            </f:then>
+            <f:else>
+                <div class="alert alert-info mb-0" role="status">Es sind noch keine Routen vorhanden.</div>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+</html>

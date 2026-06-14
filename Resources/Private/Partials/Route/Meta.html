@@ -1,0 +1,14 @@
+<ul class="list-unstyled d-flex flex-wrap gap-2 mb-3 hiking-routes-route-meta" aria-label="Routendaten">
+    <f:if condition="{route.distanceKm}">
+        <li><span class="badge rounded-pill text-bg-light hiking-routes-route-meta__item"><strong>{route.distanceKm -> f:format.number(decimals: 1)}</strong>&nbsp;km</span></li>
+    </f:if>
+    <f:if condition="{route.durationLabel}">
+        <li><span class="badge rounded-pill text-bg-light hiking-routes-route-meta__item"><strong>{route.durationLabel}</strong></span></li>
+    </f:if>
+    <f:if condition="{route.ascentMeters}">
+        <li><span class="badge rounded-pill text-bg-light hiking-routes-route-meta__item">↗ {route.ascentMeters} m</span></li>
+    </f:if>
+    <f:if condition="{route.difficulty}">
+        <li><span class="badge rounded-pill text-bg-secondary hiking-routes-route-meta__item hiking-routes-route-meta__item--difficulty"><f:render partial="Route/DifficultyLabel" arguments="{difficulty: route.difficulty}" /></span></li>
+    </f:if>
+</ul>

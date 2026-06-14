@@ -2,7 +2,8 @@
   "name": "d3werk/hiking-routes",
   "description": "TYPO3 extension for hiking route cards with maps, route geometry and waypoints.",
   "type": "typo3-cms-extension",
-  "license": "GPL-2.0-or-later",
+  "license": "MIT",
+  "homepage": "https://github.com/d3werk/hiking_routes",
   "keywords": [
     "TYPO3 CMS",
     "TYPO3 extension",
@@ -34,9 +35,16 @@
       "D3Werk\\HikingRoutes\\": "Classes/"
     }
   },
+  "support": {
+    "source": "https://github.com/d3werk/hiking_routes",
+    "issues": "https://github.com/d3werk/hiking_routes/issues"
+  },
   "extra": {
     "typo3/cms": {
       "extension-key": "hiking_routes"
+    },
+    "branch-alias": {
+      "dev-master": "1.1.x-dev"
     }
   },
   "config": {

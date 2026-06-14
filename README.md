@@ -17,6 +17,18 @@ Eigenständige TYPO3-13-Extension für Wanderrouten-Karten in Artikeln.
 - Bootstrap-Package-kompatibles Bootstrap-5-Markup
 - Design-Styles als SCSS unter `Resources/Public/Scss/`
 
+
+## Composer-Paketdaten
+
+- Repository: `https://github.com/d3werk/hiking_routes`
+- Composer-Name: `d3werk/hiking-routes`
+- TYPO3-Extension-Key: `hiking_routes`
+- PHP-Namespace: `D3Werk\HikingRoutes`
+- Pakettyp: `typo3-cms-extension`
+- TYPO3-Zielversion: `^13.4`
+
+Wichtig: Der Repository-Name verwendet Unterstrich (`hiking_routes`), der Composer-Paketname verwendet Bindestrich (`hiking-routes`). Das ist korrekt und üblich. Installiert wird über den Composer-Paketnamen.
+
 ## Bootstrap Package / SCSS
 
 Die Extension ist für TYPO3 13.4 und Bootstrap Package ausgelegt.
@@ -51,16 +63,50 @@ Wenn alle Styles zentral im Sitepackage kompiliert werden sollen, kann die Datei
 
 Dann sollte die Zeile `page.includeCSS.hikingRoutes` im eigenen Sitepackage per TypoScript entfernt oder überschrieben werden, damit das SCSS nicht doppelt geladen wird.
 
-## Installation
+## Installation über GitHub / Composer
+
+Die Extension ist als Composer-VCS-Paket für folgendes Repository vorbereitet:
+
+`https://github.com/d3werk/hiking_routes`
+
+Solange das Paket nicht auf Packagist veröffentlicht ist, muss das Repository im Root-`composer.json` des TYPO3-Projekts eingetragen werden:
 
 ```bash
+composer config repositories.hiking-routes vcs https://github.com/d3werk/hiking_routes.git
+composer require d3werk/hiking-routes:dev-master
+vendor/bin/typo3 extension:setup
+vendor/bin/typo3 cache:flush
+```
+
+Alternativ kann bei restriktiver `minimum-stability` auch explizit mit Dev-Flag installiert werden:
+
+```bash
+composer require d3werk/hiking-routes:@dev
+```
+
+Für eine stabile Installation sollte im Repository ein Release-Tag gesetzt werden, z. B.:
+
+```bash
+git tag 1.1.0
+git push origin 1.1.0
+```
+
+Danach kann die Extension im TYPO3-Projekt stabil installiert werden:
+
+```bash
+composer require d3werk/hiking-routes:^1.1
+```
+
+## Lokale Installation für Entwicklung
+
+```bash
+mkdir -p packages
+# Extension nach packages/hiking_routes kopieren
 composer config repositories.hiking-routes path packages/hiking_routes
 composer require d3werk/hiking-routes:@dev
 vendor/bin/typo3 extension:setup
 vendor/bin/typo3 cache:flush
 ```
-
-Alternativ den Ordner `hiking_routes` nach `packages/` legen und das Root-`composer.json` des Projekts entsprechend ergänzen.
 
 ## Site Set aktivieren
 
